@@ -303,7 +303,7 @@ function is_wpmobile_pwa_ready() {
 
 function is_wpmobileapp_ready() {
 
-	if (isset($_GET['fakepwa'])) {
+	if (isset($_GET['fakepwa']) && current_user_can( wpappninja_get_right('preview') )) {
 		return true;
 	}
 
@@ -313,7 +313,7 @@ function is_wpmobileapp_ready() {
 
 	$isready = get_wpappninja_option('appify', '0');
 
-	if (isset($_SERVER['HTTP_X_BETA_WPMOBILE'])) {
+	if (isset($_SERVER['HTTP_X_BETA_WPMOBILE']) && current_user_can( wpappninja_get_right('preview') )) {
 		$isready = "1";
 	}
 

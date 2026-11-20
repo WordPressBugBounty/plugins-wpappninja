@@ -29969,7 +29969,6 @@
     Lazy$1,
     DataTable$1,
     Fab$1,
-    Searchbar$1,
     Messages$1,
     Messagebar$1,
     Swiper$1,

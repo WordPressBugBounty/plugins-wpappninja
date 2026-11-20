@@ -173,6 +173,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.88 =
+* Fix Cross Site Scripting (XSS). Thanks Patchstack and AndrewN
+
 = 11.87 =
 * Security: Broken Access Control (be sure the user have the right to see a notification) Thanks @patchstack @Peter Tang
 * Security: Do not send as push the "retrieve pass by mail" from wpmobile

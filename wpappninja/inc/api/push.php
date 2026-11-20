@@ -22,7 +22,7 @@ function wpmobile_getAuthConfig() {
 }
 function wpmobile_getOauthToken() {
 
-	if (get_wpappninja_option('debugpush', '0') === '1' && $_GET['pagename'] == 'wpappninja' && $_GET['type'] == 'googlebearer') {
+	if (get_wpappninja_option('debugpush', '0') === '1' && isset($_GET['pagename'], $_GET['type']) && $_GET['pagename'] == 'wpappninja' && $_GET['type'] == 'googlebearer') {
 		echo 'OPTION: '. get_option('wpmobile_firebase_config', '');
 		echo "\r\n";
 		echo "\r\n";
@@ -34,7 +34,7 @@ function wpmobile_getOauthToken() {
     
     $authConfigString = @file_get_contents(get_option('wpmobile_firebase_config', ''));
 
-	if (get_wpappninja_option('debugpush', '0') === '1' && $_GET['pagename'] == 'wpappninja' && $_GET['type'] == 'googlebearer') {
+	if (get_wpappninja_option('debugpush', '0') === '1' && isset($_GET['pagename'], $_GET['type']) && $_GET['pagename'] == 'wpappninja' && $_GET['type'] == 'googlebearer') {
 		echo 'FILE: '. $authConfigString;
 		echo "\r\n";
 		echo "\r\n";
@@ -91,7 +91,7 @@ function wpmobile_getOauthToken() {
 		$responseText = wp_remote_retrieve_body($response);
 	}
 
-	if (get_wpappninja_option('debugpush', '0') === '1' && $_GET['pagename'] == 'wpappninja' && $_GET['type'] == 'googlebearer') {
+	if (get_wpappninja_option('debugpush', '0') === '1' && isset($_GET['pagename'], $_GET['type']) && $_GET['pagename'] == 'wpappninja' && $_GET['type'] == 'googlebearer') {
 		echo 'RESPONSE: '. $responseText;
 		echo "\r\n";
 		echo "\r\n";

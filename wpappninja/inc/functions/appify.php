@@ -443,6 +443,78 @@ app.on('popupOpen actionsOpen dialogOpen', function (popup) {
 	<?php }
 }
 
+add_filter('the_content', 'wpmobileapp_secure_post_content', 9999);
+add_filter('the_excerpt', 'wpmobileapp_secure_post_content', 9999);
+add_filter('get_the_excerpt', 'wpmobileapp_secure_post_content', 9999);
+function wpmobileapp_secure_post_content($content) {
+
+    if (!is_wpappninja() || is_embed()) {
+        return $content;
+    }
+
+    $post = get_post();
+
+    if (!$post || author_can($post, 'unfiltered_html')) {
+        return $content;
+    }
+
+    if (!class_exists('WP_HTML_Tag_Processor')) {
+        return $content;
+    }
+
+    // Classes présentes dans les gestionnaires Framework7.
+    $blocked = array_fill_keys([
+            'popup-open', 'popup-close',
+            'login-screen-open', 'login-screen-close',
+            'popover-open', 'popover-close',
+            'actions-open', 'actions-close',
+            'sheet-open', 'sheet-close',
+            'sortable-enable', 'sortable-disable', 'sortable-toggle',
+            'swipeout-open', 'swipeout-close', 'swipeout-delete',
+            'fab-open', 'fab-close',
+            'panel-open', 'panel-close',
+            'searchbar-clear', 'searchbar-enable',
+            'searchbar-disable', 'searchbar-toggle',
+            'accordion-item-toggle', 'tab-link',
+            'data-table-init', 'list-index-init',
+            'messagebar-init', 'messages-init',
+            'range-slider-init', 'searchbar-init',
+            'smart-select-init', 'stepper-init',
+            'swiper-init', 'toggle-init', 'view-init',
+            'smart-select', 'accordion-item',
+            'accordion-list', 'fab',
+            'panel-backdrop', 'back'
+    ], true);
+
+    $html = new WP_HTML_Tag_Processor($content);
+
+    while ($html->next_tag()) {
+
+        $classes = $html->get_attribute('class');
+        $trigger = false;
+
+        if (is_string($classes)) {
+            foreach (preg_split('/\s+/', trim($classes)) as $class) {
+                if (isset($blocked[strtolower($class)])) {
+                    $html->remove_class($class);
+                    $trigger = true;
+                }
+            }
+        }
+
+        // Retirer les paramètres de tout déclencheur détecté.
+        if ($trigger) {
+            $attributes = $html->get_attribute_names_with_prefix('data-');
+
+            foreach ($attributes ?: [] as $attribute) {
+                $html->remove_attribute($attribute);
+            }
+        }
+    }
+
+    return $html->get_updated_html();
+}
+
 $wpmobile_inject_head = "";
 
 add_action( 'wp_enqueue_scripts', 'wpmobileapp_process_obstart', PHP_INT_MAX );

@@ -1246,7 +1246,7 @@ $nb++;
 					<table class="form-table">
 						<tr valign="top">
 							<th scope="row"><?php _e('Identifiant', 'wpappninja');?></th>
-							<td><input placeholder="UA-XXXXXXXX-X" type="text" name="<?php echo WPAPPNINJA_SLUG;?>[ga]" value="<?php echo get_wpappninja_option('ga');?>" /></td>
+							<td><input placeholder="UA-XXXXXXXX-X" type="text" name="<?php echo WPAPPNINJA_SLUG;?>[ga]" value="" /></td>
 						</tr>
 					</table>
 				</div>

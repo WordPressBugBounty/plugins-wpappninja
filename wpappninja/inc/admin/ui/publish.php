@@ -237,7 +237,7 @@ function loadtheme(theme) {
 
 	if (theme == "overlay") {
 		currenttheme = "WPMobile.App";
-		url = wpmtesturl + wpmtestparamter + currenttheme + "&fakepwa=true";
+		url = wpmtesturl + wpmtestparamter + currenttheme + "&fakepwa=true&_wpnonce=<?php echo esc_attr(wp_create_nonce('wpmobileapp_fakepwa'));?>";
 	}
 
 	if (theme == "website") {

@@ -849,7 +849,7 @@ add_shortcode( 'wpapp_excerpt', 'wpapp_excerpt' );
 function wpapp_excerpt() {
 
 	$content_post = get_post();
-	
+
 	return '<!-- Excerpt -->
 	' . get_the_excerpt($content_post);
 }

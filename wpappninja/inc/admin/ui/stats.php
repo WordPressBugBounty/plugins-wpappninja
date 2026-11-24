@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
 function _wpappninja_display_stats_page() {
 	global $wpdb;
  
- 	if (isset($_POST['wpappninja_disable_stats'])) {
+ 	if (isset($_POST['wpappninja_disable_stats']) && check_admin_referer( 'wpappninjadisablestats' ) ) {
          if ($_POST['wpappninja_disable_stats'] == "0" OR $_POST['wpappninja_disable_stats'] == "1") {
             update_option('wpmobileapp_disable_stats', $_POST['wpappninja_disable_stats']);
          }
@@ -41,7 +41,7 @@ function _wpappninja_display_stats_page() {
         //$wpdb->query("DELETE FROM {$wpdb->prefix}wpappninja_stats_users");
 	}
 	
-	if (isset($_POST['wpappninja_lang'])) {
+	if (isset($_POST['wpappninja_lang']) && check_admin_referer( 'wpappninjalangstats' )) {
 
 		$plugins = array();
 		$options            = get_option( WPAPPNINJA_SLUG );
@@ -79,12 +79,12 @@ function _wpappninja_display_stats_page() {
 		update_option( WPAPPNINJA_SLUG, $options );
 	}
 
-	if (isset($_POST['wpappninja_ga'])) {
+	/*if (isset($_POST['wpappninja_ga'])) {
 
 		$options            = get_option( WPAPPNINJA_SLUG );
 		$options['ga'] = $_POST['wpappninja_ga'];
 		update_option( WPAPPNINJA_SLUG, $options );
-	}
+	}*/
 	
 	// segmentation
 	$limit			= round(get_wpappninja_option('stats_limit', 5));
@@ -105,7 +105,10 @@ function _wpappninja_display_stats_page() {
 	$segment		= "date > $date AND platform != '$platform'";
 	
 	if (get_wpappninja_option('stats_lang', '') != '') {
-		$segment .= " AND lang = '" . get_wpappninja_option('stats_lang') . "'";
+        $segment .= $wpdb->prepare(
+                " AND lang = %s",
+                get_wpappninja_option('stats_lang')
+        );
 	}
 	
 	// query
@@ -188,7 +191,7 @@ function _wpappninja_display_stats_page() {
 		
 		echo '<div style="padding: 0 15px;">
 		<h3>' . __('Google Analytics', 'wpappninja') . '</h3>
-		<input placeholder="UA-XXXXXXXX-X" type="text" name="wpappninja_ga" value="' . get_wpappninja_option('ga') . '" />
+		<input placeholder="UA-XXXXXXXX-X" type="text" name="wpappninja_ga" value="" />
 		</div>
 		<br/><br/>
 		<input style="margin-left:15px;" class="button button-primary" type="submit" />
@@ -198,7 +201,8 @@ function _wpappninja_display_stats_page() {
 
 
 		echo '<form id="wpappninja_stats_box_form" action="" method="post" style="z-index:200;display:none;background: white;clear: both;padding: 28px;width: 735px;position: fixed;top: 55px;left: 50%;max-height:75%;overflow:auto;margin-left: -386px;">';
-		
+
+        echo wp_nonce_field( 'wpappninjalangstats' );
 		echo '<div style="text-align:right;margin-bottom:10px;font-weight:700;margin-right:15px;"><a href="#" onclick="jQuery(\'#wpappninja_stats_box_form,#wpappninja_stats_box_form_back\').toggle();return false">' . __('Close', 'wpappninja') . '</a></div>';
 		
 		echo '<div style="padding: 0 15px;">

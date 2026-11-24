@@ -237,7 +237,7 @@ jQuery('.wpappiframesplash').css('display', 'block');jQuery('.wpappiframeapp').c
 			?>
 
 							<div class="wpappiframe wpappiframesplash" style="display:block;background:url(<?php echo $app_data['splashscreen'];?> ) no-repeat center center;background-size: cover;"></div>
-							<iframe  style="display:none" name="wpappiframe" class="wpappiframe wpappiframeapp" id="wpappiframe" src="<?php echo $homepage_wpapp;?><?php echo (parse_url($homepage_wpapp, PHP_URL_QUERY) ? '&' : '?'); ?>wpappninja=true&wpappninja_simul4=true<?php if(get_wpappninja_option('appify') == '1') {echo '&fakepwa=1';}else{echo '&wpappninja_my_theme='.get_wpappninja_option('wpappninja_main_theme', 'WPMobile.App');}?>"></iframe>
+							<iframe  style="display:none" name="wpappiframe" class="wpappiframe wpappiframeapp" id="wpappiframe" src="<?php echo $homepage_wpapp;?><?php echo (parse_url($homepage_wpapp, PHP_URL_QUERY) ? '&' : '?'); ?>wpappninja=true&wpappninja_simul4=true<?php if(get_wpappninja_option('appify') == '1') {echo '&fakepwa=1&_wpnonce='.esc_attr(wp_create_nonce('wpmobileapp_fakepwa'));}else{echo '&wpappninja_my_theme='.get_wpappninja_option('wpappninja_main_theme', 'WPMobile.App');}?>"></iframe>
 
 							<script>setTimeout(function(){jQuery('.wpappiframesplash').css('display', 'none');jQuery('.wpappiframeapp').css('display', 'block');}, 900);</script>
 

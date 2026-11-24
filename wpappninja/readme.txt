@@ -173,6 +173,19 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.92 =
+* Filter Framework7 classes on content produced by contributors
+
+= 11.91 =
+* Fix Cross Site Scripting (XSS). Thanks Patchstack and Pham Cong Lap (Clapboiz) of HPT VN
+* Harden the stats forms
+
+= 11.90 =
+* Update .min file
+
+= 11.89 =
+* Harden the XSS fix
+
 = 11.88 =
 * Fix Cross Site Scripting (XSS). Thanks Patchstack and AndrewN
 

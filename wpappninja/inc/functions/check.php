@@ -303,7 +303,13 @@ function is_wpmobile_pwa_ready() {
 
 function is_wpmobileapp_ready() {
 
-	if (isset($_GET['fakepwa']) && current_user_can( wpappninja_get_right('preview') )) {
+	if (isset($_GET['fakepwa'], $_GET['_wpnonce']) &&
+	    (string) $_GET['fakepwa'] === '1' &&
+	    current_user_can('manage_options') &&
+	    wp_verify_nonce(
+		    sanitize_text_field(wp_unslash($_GET['_wpnonce'])),
+		    'wpmobileapp_fakepwa'
+	    )) {
 		return true;
 	}
 
@@ -313,7 +319,12 @@ function is_wpmobileapp_ready() {
 
 	$isready = get_wpappninja_option('appify', '0');
 
-	if (isset($_SERVER['HTTP_X_BETA_WPMOBILE']) && current_user_can( wpappninja_get_right('preview') )) {
+	if (isset($_SERVER['HTTP_X_BETA_WPMOBILE'], $_GET['_wpnonce']) &&
+	    current_user_can('manage_options') &&
+	    wp_verify_nonce(
+		    sanitize_text_field(wp_unslash($_GET['_wpnonce'])),
+		    'wpmobileapp_fakepwa'
+	    )) {
 		$isready = "1";
 	}
 

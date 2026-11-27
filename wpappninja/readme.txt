@@ -2,7 +2,7 @@
 Contributors: amauric
 Tags: mobile app, android app, ios app, app builder, push notifications
 Requires at least: 3.7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPLv2 or later
@@ -172,6 +172,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 4. Manage your mobile app settings, branding and navigation from your WordPress dashboard.
 
 == Changelog ==
+
+= 11.93 =
+* Bump WP version
 
 = 11.92 =
 * Filter Framework7 classes on content produced by contributors

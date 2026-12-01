@@ -661,7 +661,7 @@ function _wpappninja_new_upgrade( $wpappninja_version, $current_version )
 	wpappninja_clear_cache();
 	
 	// get the package name
-	wpappninja_get_package();
+	wpappninja_get_package(true);
 }
 
 /**

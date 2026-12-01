@@ -20,11 +20,6 @@ function wpappninja_stats_log($action, $nb = 1, $isIOS = false, $lang = '') {
 	if (!wpappninja_is_premium()) {
 		return;
 	}
-
-	// no stats while testing
-	if (!get_option('wpappninja_app_published')) {
-		//return;
-	}
 	
 	global $wpdb;
 	

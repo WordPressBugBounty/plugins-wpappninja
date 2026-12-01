@@ -1,5 +1,5 @@
 <?php
-
+exit();
 header('Content-Type: application/javascript');
 header('Service-Worker-Allowed: / ');
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");

@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
  */
 function wpappninja_get_package($force = false) {
 
-	if (!get_option('wpappninja_app_published') && !$force) {
-		//return;
-	}
+	update_option('wpmobile_enable_new_fcm', true);
 
 	// anti flood
 	if (get_transient( 'wpappninja_package_check' ) && !$force) {
@@ -25,6 +23,7 @@ function wpappninja_get_package($force = false) {
 			if ($response['body'] != '' && $response['body'] != 'app need to be published on the play store') {
 				$options = get_option(WPAPPNINJA_SLUG);
 				$options['package'] = $response['body'];
+				update_option('wpappninja_app_published', true);
 				update_option(WPAPPNINJA_SLUG, $options);
 			}
 		}
@@ -37,6 +36,7 @@ function wpappninja_get_package($force = false) {
 			if ($response['body'] != '' && $response['body'] != 'app need to be published on the app store') {
 				$options = get_option(WPAPPNINJA_SLUG);
 				$options['appstore_package'] = $response['body'];
+				update_option('wpappninja_app_published', true);
 				update_option(WPAPPNINJA_SLUG, $options);
 			}
 		}

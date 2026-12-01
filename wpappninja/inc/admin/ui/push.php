@@ -642,19 +642,19 @@ if ($menu_current == 'push') {
 							<div id="pushpreview_started" style="display:block">
 								<div id="pushpreview" style="display:none;float: right;width: 330px;">
 									<div class="pushpreview_texte" style="width: 89%;">
-										<b id="pushpreview_titre">'.$titre.'</b><br/>
-										<span id="pushpreview_message">'.mb_substr(preg_replace('#"#', '\"', html_entity_decode(strip_tags(str_replace(array("\r", "\n")," ", $excerpt)))), 0, 255).'</span>
+										<b id="pushpreview_titre">'.esc_html($titre).'</b><br/>
+										<span id="pushpreview_message">'.esc_html(mb_substr(preg_replace('#"#', '\"', strip_tags(html_entity_decode(str_replace(array("\r", "\n")," ", $excerpt)))), 0, 255)).'</span>
 									</div>
 									<div class="clear"></div>';
-									echo '<div id="pushpreview_image" class="pushpreview_image" style="background-image:url('.$image.')"></div>';
+									echo '<div id="pushpreview_image" class="pushpreview_image" style="background-image:url('.esc_url($image).')"></div>';
 									echo '<div class="clear"></div>
 								</div>';
 								if ($featPostID != '-1') {
 									echo '<a href="#" onclick="this.style.display = \'none\';document.getElementById(\'pushpreview_edit\').style.display = \'block\';return false;" style="background: #C3E6C3;color: green;padding: 5px 0px;display: block;width: 90px;text-align: center;margin-bottom: 10px;">'.__('Edit', 'wpappninja').'</a>';
 								}
 								echo '<div id="pushpreview_edit" class="pushpreview_edit" ';if ($featPostID == '-1') {echo 'style="display:block;width:100%"';}else{echo "style='width:100%'";}echo '>
-									<input onkeyup="document.getElementById(\'pushpreview_titre\').innerHTML = this.value" type="text" name="wpappninjapush_insert_titre" id="wpappninjapush_insert_titre" placeholder="'.__('Title', 'wpappninja').'" value="'.$titre.'" maxlength="70" />
-									<textarea maxlength="150" onkeyup="document.getElementById(\'pushpreview_message\').innerHTML = this.value" name="wpappninjapush_insert_msg" id="wpappninjapush_insert_msg">'.mb_substr(preg_replace('#"#', '\"', html_entity_decode(strip_tags(str_replace(array("\r", "\n")," ", $excerpt)))), 0, 150).'</textarea>
+									<input onkeyup="document.getElementById(\'pushpreview_titre\').innerHTML = this.value" type="text" name="wpappninjapush_insert_titre" id="wpappninjapush_insert_titre" placeholder="'.__('Title', 'wpappninja').'" value="'.esc_attr($titre).'" maxlength="70" />
+									<textarea maxlength="150" onkeyup="document.getElementById(\'pushpreview_message\').textContent = this.value" name="wpappninjapush_insert_msg" id="wpappninjapush_insert_msg">'.esc_textarea(mb_substr(preg_replace('#"#', '\"', strip_tags(html_entity_decode(str_replace(array("\r", "\n")," ", $excerpt)))), 0, 150)).'</textarea>
 									
 									<div class="uploader">
 										<input id="wpappninjapush_image" name="wpappninjapush_image" type="text" value="'.$image.'" />

@@ -170,11 +170,6 @@ return 1;
  */
 function wpappninja_add_install() {
 
-	// no new install while testing
-	if (!get_option('wpappninja_app_published')) {
-		//return;
-	}
-
 	global $wpdb;
 
 	$device = sanitize_text_field($_POST['id']);

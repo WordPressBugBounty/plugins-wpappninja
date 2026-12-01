@@ -173,6 +173,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.94 =
+* Fix a Cross Site Scripting (XSS). Thanks to Patchstack and V1T
+* Fix a Broken Access Control. Thanks to Patchstack and V1T
+
 = 11.93 =
 * Bump WP version
 

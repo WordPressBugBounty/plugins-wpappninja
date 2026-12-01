@@ -53,6 +53,8 @@ function importFromKeyToOauth() {
  * @since 3.8
  */
 function _wpappninja_display_cert_page() {
+
+    wpappninja_get_package(true);
 	?>
 	<style type="text/css">
 									input[type="text"], select {

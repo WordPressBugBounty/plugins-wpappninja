@@ -3,7 +3,7 @@
 Plugin Name: WPMobile.App – Android and iOS App Builder
 Plugin URI: https://wpmobile.app/
 Description: Turn your WordPress website into an Android and iOS mobile app. No coding required. Free preview and lifetime license.
-Version: 11.93
+Version: 11.94
 Author: Amauri
 Author URI: https://amauri.io/en/
 License: GPLv2 or later
@@ -15,7 +15,7 @@ Domain Path: /languages/
 defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
 
 // common
-define( 'WPAPPNINJA_VERSION'	 		, '11.93' );
+define( 'WPAPPNINJA_VERSION'	 		, '11.94' );
 define( 'WPAPPNINJA_VERSION_APP'        , '100' );
 
 if (defined('WPAPPNINJA_WHITE_LABEL')) {
@@ -199,9 +199,9 @@ function _wpappninja_init() {
     require( WPAPPNINJA_DEBUG_PATH 		. 'diff.php' );
 	
 	// if we want to dismiss something
-	if (isset($_GET['wpappninja_dismiss_update'])) {
+	/*if (isset($_GET['wpappninja_dismiss_update'])) {
 		wpappninja_dismiss_update();
-	}
+	}*/
 
     if ( is_admin() ) {
         require( WPAPPNINJA_ADMIN_PATH 		. 'upgrader.php' );

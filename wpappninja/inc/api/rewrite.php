@@ -9,8 +9,6 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
 add_action('wp', 'wpappninja_api_rewrite');
 function wpappninja_api_rewrite() {
 
-    update_option('wpmobile_enable_new_fcm', true);
-
 	$get_pagename = isset($_GET['pagename']) ? sanitize_text_field($_GET['pagename']) : "";
 	$get_type = isset($_GET['type']) ? sanitize_text_field($_GET['type']) : "";
 	$ios_specific = wpappninja_is_ios() ? "ios" : "";
@@ -221,8 +219,9 @@ function wpappninja_api_rewrite() {
 					break;
 
 				case 'published':
-					update_option('wpmobile_enable_new_fcm', true);
-					$output = wpappninja_published();
+					if (current_user_can('administrator')) {
+						$output = wpappninja_published();
+					}
 					break;
 
 				case 'cancel':
@@ -241,15 +240,17 @@ function wpappninja_api_rewrite() {
 					break;
 
 				case 'pwa':
-			        $pwa = sanitize_text_field($_GET['pwa']);
-        			update_option('wpappninja_pwa_home', $pwa);
+			        //$pwa = sanitize_text_field($_GET['pwa']);
+        			//update_option('wpappninja_pwa_home', $pwa);
 					break;
 
 				case 'apple_403':
-					if ($_GET['v'] == 'on') {
-						update_option('wpappninja_off_apple', '1');
-					} else {
-						update_option('wpappninja_off_apple', '0');
+					if (current_user_can('administrator')) {
+						if ( $_GET['v'] == 'on' ) {
+							update_option( 'wpappninja_off_apple', '1' );
+						} else {
+							update_option( 'wpappninja_off_apple', '0' );
+						}
 					}
 					break;
 			}

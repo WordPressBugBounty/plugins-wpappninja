@@ -534,7 +534,7 @@ if ($menu_current == 'push') {
                             echo '<textarea style="font-family: Courier New;background: #333;color: white;font-size:11px;width:100%;height:90px;" >'.strip_tags(preg_replace('#<br/>#', "\r\n", $obj->log)).'</textarea>';
                         }
 
-					echo '<form id="wpappninja_d_n_'.$obj->send_date.'" style="margin: 0px 0 50px 380px;display:block" action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">'.wp_nonce_field( 'wpappninja-delete-push-' . $obj->send_date ).'<input type="hidden" name="NOTIFICATIONSPUSH" value="1" /><input type="hidden" name="supprimer_notif" value="'.$obj->send_date.'" /><input style="background: none;border: 0;text-decoration: underline;color: red;margin-left: 20px;" type="submit" value="'.__('Delete', 'wpappninja').'" /></form>';
+					echo '<form id="wpappninja_d_n_'.$obj->send_date.'" style="margin: 0px 0 50px 380px;display:block" action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">'.wp_nonce_field( 'wpappninja-delete-push-' . $obj->send_date, '_wpnonce', true, false ).'<input type="hidden" name="NOTIFICATIONSPUSH" value="1" /><input type="hidden" name="supprimer_notif" value="'.$obj->send_date.'" /><input style="background: none;border: 0;text-decoration: underline;color: red;margin-left: 20px;" type="submit" value="'.__('Delete', 'wpappninja').'" /></form>';
 				}
 
 				echo '<div style="border:1px solid #ccc;padding: 15px 0;background:#fff;text-align:center;font-size: 14px;max-width: 320px;">';
@@ -559,7 +559,7 @@ if ($menu_current == 'push') {
     <br/><br/>
     <br/><br/>
     <form action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">
-        '.wp_nonce_field( 'wpappninja-delete-push-history' ).'
+        '.wp_nonce_field( 'wpappninja-delete-push-history', '_wpnonce', true, false ).'
         <select name="wpappninja_delete_push_history">';?>
         <option value="365"><?php _e('Delete push older than 365 days', 'wpappninja');?></option>
         <option value="90"><?php _e('Delete push older than 90 days', 'wpappninja');?></option>
@@ -857,7 +857,7 @@ if (get_wpappninja_option('speed') == '1' && get_wpappninja_option('speed_trad')
 			</form>';
 			
 			//if ($pushID != '') {
-				echo '<form id="wpappninja_d_n" style="display:none" action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">'.wp_nonce_field( 'wpappninja-delete-push-' . $pushID ).'<input type="hidden" name="NOTIFICATIONSPUSH" value="1" /><input type="hidden" name="supprimer_notif" value="'.$pushID.'" /><input style="background: none;border: 0;text-decoration: underline;color: red;margin-left: 20px;" type="submit" value="'.__('Delete', 'wpappninja').'" /></form>';
+				echo '<form id="wpappninja_d_n" style="display:none" action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">'.wp_nonce_field( 'wpappninja-delete-push-' . $pushID, '_wpnonce', true, false ).'<input type="hidden" name="NOTIFICATIONSPUSH" value="1" /><input type="hidden" name="supprimer_notif" value="'.$pushID.'" /><input style="background: none;border: 0;text-decoration: underline;color: red;margin-left: 20px;" type="submit" value="'.__('Delete', 'wpappninja').'" /></form>';
 			//}
 
 			echo '<div style="clear:both"></div>

@@ -173,6 +173,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.95 =
+* Fix form permission on the stats area
+
 = 11.94 =
 * Fix a Cross Site Scripting (XSS). Thanks to Patchstack and V1T
 * Fix a Broken Access Control. Thanks to Patchstack and V1T

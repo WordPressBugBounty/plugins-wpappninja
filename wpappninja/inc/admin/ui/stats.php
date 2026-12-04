@@ -202,7 +202,7 @@ function _wpappninja_display_stats_page() {
 
 		echo '<form id="wpappninja_stats_box_form" action="" method="post" style="z-index:200;display:none;background: white;clear: both;padding: 28px;width: 735px;position: fixed;top: 55px;left: 50%;max-height:75%;overflow:auto;margin-left: -386px;">';
 
-        echo wp_nonce_field( 'wpappninjalangstats' );
+        echo wp_nonce_field( 'wpappninjalangstats' , '_wpnonce', true, false);
 		echo '<div style="text-align:right;margin-bottom:10px;font-weight:700;margin-right:15px;"><a href="#" onclick="jQuery(\'#wpappninja_stats_box_form,#wpappninja_stats_box_form_back\').toggle();return false">' . __('Close', 'wpappninja') . '</a></div>';
 		
 		echo '<div style="padding: 0 15px;">
@@ -267,7 +267,7 @@ function _wpappninja_display_stats_page() {
 		<br/><br/>
 		<br/><br/>
   		<form action="'.admin_url('admin.php?page=' . WPAPPNINJA_STATS_SLUG).'" method="post">
-            '.wp_nonce_field( 'wpappninjadisablestats' ).'
+            '.wp_nonce_field( 'wpappninjadisablestats', '_wpnonce', true, false ).'
             <select style="width:450px" name="wpappninja_disable_stats">';?>
             <option value="0"><?php _e('Enable stats', 'wpappninja');?></option>
             <option value="1" <?php if (get_option('wpmobileapp_disable_stats', '0') == '1') {echo 'selected';}?>><?php _e('Disable stats', 'wpappninja');?></option>
@@ -278,7 +278,7 @@ function _wpappninja_display_stats_page() {
         <br/>
         
 		<form action="'.admin_url('admin.php?page=' . WPAPPNINJA_STATS_SLUG).'" method="post">
-            '.wp_nonce_field( 'wpappninja-delete-stats' ).'
+            '.wp_nonce_field( 'wpappninja-delete-stats', '_wpnonce', true, false ).'
             <select style="width:450px;" name="wpappninja_delete_stats">';?>
             <option value="365"><?php _e('Delete everything older than 365 days', 'wpappninja');?></option>
             <option value="90"><?php _e('Delete everything older than 90 days', 'wpappninja');?></option>

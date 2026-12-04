@@ -377,7 +377,7 @@ function wpapp_login() {
         echo '</div><br/>
     	<form name="registerform" id="registerform" action="" method="post">
 			<input type="hidden" name="resetwpmobileapp" value="1" />
-			'.wp_nonce_field( 'resetwpmobileapp' ).'		
+			'.wp_nonce_field( 'resetwpmobileapp' , '_wpnonce', true, false).'		
 			<p class="login-username">
 				<label for="uemail">'.__('Email', 'wpappninja').'</label>
 				<input style="width: 100%;padding: 10px;background: #fff;border: 1px solid #eee;" type="email" name="uemail" id="wpmobileresetmail" class="input input-with-value" value="" size="20">
@@ -423,7 +423,7 @@ function wpapp_login() {
 
 			<form name="registerform" id="registerform" action="" method="post">
 			<input type="hidden" name="registerwpmobileapp" value="1" />
-			'.wp_nonce_field( 'registerwpmobileapp' ).'
+			'.wp_nonce_field( 'registerwpmobileapp', '_wpnonce', true, false ).'
 			<p class="login-username">
 				<label for="uanme">'.__('Username', 'wpappninja').'</label>
 				<input style="width: 100%;padding: 10px;background: #fff;border: 1px solid #eee;" type="text" name="uname" class="input input-with-value" value="'.esc_attr($__user).'" size="20">

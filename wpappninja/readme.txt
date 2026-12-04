@@ -173,6 +173,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.96 =
+* Better direct link to app management
+
 = 11.95 =
 * Fix form permission on the stats area
 

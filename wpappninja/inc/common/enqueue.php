@@ -116,6 +116,28 @@ function wpmobile_footer_common() {
 
 	if (is_wpappninja()) { ?>
 
+        <script>
+            document.addEventListener('click', function (e) {
+                var link = e.target.closest('a[href]');
+
+                if (!link) {
+                    return;
+                }
+
+                var href = link.getAttribute('href').trim();
+
+                if (
+                    /^[a-z][a-z0-9+.-]*:/i.test(href) &&
+                    !/^(https?|mailto|tel|sms|geo|javascript|data|blob|about|file|content|intent):/i.test(href)
+                ) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+
+                    window.location.href = href;
+                }
+            }, true);
+        </script>
+
 		<script type="text/javascript">
 		jQuery.ajaxPrefilter(function( options ) {
 			if ( options.crossDomain ) {

@@ -8,11 +8,11 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
  */
 function _wpappninja_display_newhome_page() {
 
-    if (isset($_GET['supermagic'])) {
+    /*if (isset($_GET['supermagic'])) {
         wpappninja_magic_import();
 
         echo '<div class="wpappninja_help" style="margin-bottom: 26px;border-left: 5px solid #4CAF50;background: #f8fdf4">'.__('Done! App auto configured', 'wpappninja').'</div>';
-    }
+    }*/
 
     ?>
     <div class="wrap">
@@ -163,11 +163,11 @@ if ($langiframe != 'fr' && $langiframe != 'en') {
 
 function _wpappninja_display_home_page() {
 
-    if (isset($_GET['supermagic'])) {
+    /*if (isset($_GET['supermagic'])) {
         wpappninja_magic_import();
 
         echo '<div class="wpappninja_help" style="margin-bottom: 26px;border-left: 5px solid #4CAF50;background: #f8fdf4">'.__('Done! App auto configured', 'wpappninja').'</div>';
-    }
+    }*/
 
     ?>
     <div class="wrap">

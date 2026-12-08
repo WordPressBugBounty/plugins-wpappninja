@@ -8,11 +8,11 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
  */
 function _wpappninja_display_publish_page() {
 
-	if (isset($_GET['magic'])) {
+	/*if (isset($_GET['magic'])) {
 		foreach(get_wpappninja_option('lang_exclude', array()) as $lang) {
 			wpappninja_magic_import($lang);
 		}
-	}
+	}*/
 
 	?>
 	<style type="text/css">

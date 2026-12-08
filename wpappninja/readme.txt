@@ -173,6 +173,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.97 =
+* Harden the first configuration step. Thanks Priyanshu Kumar Thakur (https://github.com/gravion-ux)
+
 = 11.96 =
 * Better direct link to app management
 

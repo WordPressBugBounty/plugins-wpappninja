@@ -9,7 +9,7 @@ $wpappninja_deny_host = array('127.0.0.1', "::1");
     printf( '<div class="%1$s"><p>%2$s</p></div>', $class, $message ); 
 }*/
 
-if (isset($_POST)) {
+if (isset($_POST) && isset($_POST['wpappninja_app_name']) && check_admin_referer('wpappninja_firststep')) {
     $_options = get_option( WPAPPNINJA_SLUG );
 
     if (isset($_options['version_app'])) {
@@ -19,7 +19,7 @@ if (isset($_POST)) {
 	}
 
 
-    if (isset($_POST['wpappninja_app_name']) && isset($_POST['wpappninja_app_logo']) && check_admin_referer('wpappninja_firststep')) {
+    if (isset($_POST['wpappninja_app_name']) && isset($_POST['wpappninja_app_logo'])) {
 
         $_options['app']['name'] = esc_attr(sanitize_text_field($_POST['wpappninja_app_name']));
         $_options['app']['logo'] = esc_attr(sanitize_text_field($_POST['wpappninja_app_logo']));

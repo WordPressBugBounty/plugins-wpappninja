@@ -483,7 +483,7 @@ function wpmobileapp_secure_post_content($content) {
             'swiper-init', 'toggle-init', 'view-init',
             'smart-select', 'accordion-item',
             'accordion-list', 'fab',
-            'panel-backdrop', 'back'
+            'panel-backdrop', 'back', 'tabs-swipeable-wrap'
     ], true);
 
     $html = new WP_HTML_Tag_Processor($content);
@@ -503,7 +503,7 @@ function wpmobileapp_secure_post_content($content) {
         }
 
         // Retirer les paramètres de tout déclencheur détecté.
-        if ($trigger) {
+        if ($trigger OR 1>0) {
             $attributes = $html->get_attribute_names_with_prefix('data-');
 
             foreach ($attributes ?: [] as $attribute) {

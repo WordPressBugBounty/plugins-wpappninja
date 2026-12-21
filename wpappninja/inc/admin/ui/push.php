@@ -472,7 +472,7 @@ if ($menu_current == 'push') {
 					$devices = 0;
 					$mylog = "";
 
-					$query_stats = $wpdb->get_results($wpdb->prepare("SELECT log FROM {$wpdb->prefix}wpappninja_push WHERE send_date = %s", $obj->send_date));
+					/*$query_stats = $wpdb->get_results($wpdb->prepare("SELECT log FROM {$wpdb->prefix}wpappninja_push WHERE send_date = %s", $obj->send_date));
 					foreach ($query_stats as $o) {
 
 						preg_match_all("/OK[ ]?: ([0-9]+)/im", $o->log, $out);
@@ -482,7 +482,7 @@ if ($menu_current == 'push') {
 						}
 
 						$mylog .= $o->log;
-					}
+					}*/
 				
 					// deja envoye ou non ?
 					$annuler = '';
@@ -665,7 +665,7 @@ if ($menu_current == 'push') {
 								if ($featPostID == '-1'){$featPostID = '';} ?>
         
         <?php
-        $pages = wpappninja_get_pages();
+        //$pages = wpappninja_get_pages();
 $wpappninja_locale = "speed";
 
 $homepage_wpapp = get_wpappninja_option('pageashome_' . $wpappninja_locale, "");

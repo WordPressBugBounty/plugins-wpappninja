@@ -8,6 +8,8 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
  */
 function wpappninja_heal_me() {
 
+	return;
+
 	global $wpdb;
 	require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
 

@@ -10,6 +10,19 @@ add_action( 'admin_init', '_wpappninja_upgrader' );
 function _wpappninja_upgrader() {
 	
 	$current_version = get_wpappninja_option( 'version' );
+
+	if ($current_version && !get_option('wpmobileapp_db_upgrade_202612')) {
+
+		if (!current_user_can('manage_options') || wp_doing_ajax()) {
+			return;
+		}
+
+		if (!wpmobileapp_upgrade_bdd()) {
+			return;
+		}
+
+		update_option('wpmobileapp_db_upgrade_202612', 1, false);
+	}
 	
 	// You can hook the upgrader to trigger any action when WPMobile.App is upgraded
 	// first install
@@ -665,6 +678,140 @@ function _wpappninja_new_upgrade( $wpappninja_version, $current_version )
 }
 
 /**
+ *  UPDATE DATABASE 12/2026
+ */
+function wpmobileapp_upgrade_bdd() {
+
+	global $wpdb;
+
+	$tables = array(
+		'wpappninja_ids',
+		'wpappninja_push',
+		'wpappninja_stats',
+		'wpappninja_adserver',
+		'wpappninja_qrcode',
+		'wpappninja_push_perso',
+		'wpappninja_home_perso'
+	);
+
+	$indexes = array(
+		'wpappninja_ids' => array(
+			'device_id' => '(device_id(128))',
+			'lang' => '(lang)'
+		),
+		'wpappninja_push' => array(
+			'send_date' => '(send_date)',
+			'sended_date' => '(sended,send_date)'
+		),
+		'wpappninja_stats' => array(
+			'date' => '(date)',
+			'action_date' => '(action,date)'
+		),
+		'wpappninja_installs' => array(
+			'device_type' => '(device_type)'
+		)
+	);
+
+	$success = true;
+
+	foreach (array_unique(array_merge($tables, array_keys($indexes))) as $name) {
+
+		$table = $wpdb->prefix . $name;
+		$changes = array();
+
+		// Missing tables will be created by wpmobileapp_install_bdd().
+		$exists = $wpdb->get_var($wpdb->prepare(
+			"SHOW TABLES LIKE %s",
+			$wpdb->esc_like($table)
+		));
+
+		if ($wpdb->last_error !== '') {
+			$success = false;
+			continue;
+		}
+
+		if ($exists !== $table) {
+			continue;
+		}
+
+		// Get current columns.
+		$columns = $wpdb->get_results(
+			"SHOW COLUMNS FROM `$table`",
+			OBJECT_K
+		);
+
+		if (empty($columns)) {
+			$success = false;
+			continue;
+		}
+
+		// Upgrade auto-increment IDs.
+		if (in_array($name, $tables, true)) {
+
+			if (!isset($columns['id'])) {
+				$success = false;
+				continue;
+			}
+
+			if (!preg_match('/^bigint(?:\(\d+\))? unsigned$/i', $columns['id']->Type)) {
+				$changes[] = "MODIFY COLUMN id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT";
+			}
+		}
+
+		// Upgrade stats counter.
+		if ($name === 'wpappninja_stats') {
+
+			if (!isset($columns['nb'])) {
+				$success = false;
+				continue;
+			}
+
+			if (!preg_match('/^bigint\b/i', $columns['nb']->Type)) {
+				$changes[] = "MODIFY COLUMN nb BIGINT NOT NULL DEFAULT 1";
+			}
+		}
+
+		// Add missing indexes.
+		if (isset($indexes[$name])) {
+
+			$existing = $wpdb->get_results("SHOW INDEX FROM `$table`");
+
+			if ($wpdb->last_error !== '') {
+				$success = false;
+				continue;
+			}
+
+			$existing_names = array();
+
+			foreach ($existing as $index) {
+				$existing_names[] = strtolower($index->Key_name);
+			}
+
+			foreach ($indexes[$name] as $key => $definition) {
+
+				if (!in_array(strtolower($key), $existing_names, true)) {
+					$changes[] = "ADD KEY `$key` $definition";
+				}
+			}
+		}
+
+		// Apply all changes in a single ALTER TABLE.
+		if (!empty($changes)) {
+
+			$result = $wpdb->query(
+				"ALTER TABLE `$table` " . implode(', ', $changes)
+			);
+
+			if ($result === false) {
+				$success = false;
+			}
+		}
+	}
+
+	return $success;
+}
+
+/**
  * Install / Repair the database.
  *
  * @since 8.2.3
@@ -673,117 +820,123 @@ function wpmobileapp_install_bdd() {
 
 	global $wpdb;
 	$charset_collate = $wpdb->get_charset_collate();
-	require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
-		
-	// store the id for push notifications
-	$sql = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_ids (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		registration_id varchar(255) NOT NULL DEFAULT '',
-		device_id varchar(255) NOT NULL DEFAULT '',
-		lang varchar(5) NOT NULL DEFAULT '',
-		welcome varchar(2) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id),
-		UNIQUE KEY registration_id (registration_id(128))
-	) $charset_collate;";
-	dbDelta( $sql );
+	require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 
-	// push history
-	$sql2 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_push (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		gmt int(20) NOT NULL DEFAULT 0,
-		http varchar(3) NOT NULL DEFAULT '',
-		log text(1024) NOT NULL DEFAULT '',
-		send_date int(20) NOT NULL DEFAULT 0,
-		sended varchar(1) NOT NULL DEFAULT '0',
-		id_post varchar(255) NOT NULL DEFAULT '0',
-		titre varchar(255) NOT NULL DEFAULT '',
-		message varchar(255) NOT NULL DEFAULT '',
-		image varchar(255) NOT NULL DEFAULT '',
-		category varchar(255) NOT NULL DEFAULT '',
-		lang varchar(5) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id)
-	) $charset_collate;";
-	dbDelta( $sql2 );
-	
-	// log of stats
-	$sql3 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_stats (	
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		user_id varchar(32) NOT NULL DEFAULT '',
-		action varchar(32) NOT NULL DEFAULT '',
-		value varchar(32) NOT NULL DEFAULT '',
-		nb mediumint(6) NOT NULL DEFAULT 1,
-		date int(32) NOT NULL DEFAULT 0,
-		UNIQUE KEY id (id),
-		KEY user_id (user_id),
-		KEY action (action)
-	) $charset_collate;";
-	dbDelta( $sql3 );
-	
-	// info about users for stats
-	$sql4 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_stats_users (	
-		id varchar(32) NOT NULL DEFAULT '',
-		continent varchar(2) NOT NULL DEFAULT '',
-		country varchar(32) NOT NULL DEFAULT '',
-		city varchar(32) NOT NULL DEFAULT '',
-		platform varchar(10) NOT NULL DEFAULT '',
-		lang varchar(5) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id),
-		KEY platform (platform),
-		KEY lang (lang)
-	) $charset_collate;";
-	dbDelta( $sql4 );
+	// Store the id for push notifications
+	$sql = "CREATE TABLE ".$wpdb->prefix."wpappninja_ids (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        registration_id varchar(255) NOT NULL DEFAULT '',
+        device_id varchar(255) NOT NULL DEFAULT '',
+        lang varchar(5) NOT NULL DEFAULT '',
+        welcome varchar(2) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id),
+        UNIQUE KEY registration_id (registration_id(128)),
+        KEY device_id (device_id(128)),
+        KEY lang (lang)
+    ) $charset_collate;";
+	dbDelta($sql);
 
-	$sql5 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_installs (
-		device_id varchar(255) NOT NULL DEFAULT '',
-		device_type int(1) NOT NULL DEFAULT 0,
-		UNIQUE KEY device_id (device_id(128))
-	) $charset_collate;";
-	dbDelta( $sql5 );
+	// Push history
+	$sql2 = "CREATE TABLE ".$wpdb->prefix."wpappninja_push (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        gmt int(20) NOT NULL DEFAULT 0,
+        http varchar(3) NOT NULL DEFAULT '',
+        log text NOT NULL DEFAULT '',
+        send_date int(20) NOT NULL DEFAULT 0,
+        sended varchar(1) NOT NULL DEFAULT '0',
+        id_post varchar(255) NOT NULL DEFAULT '0',
+        titre varchar(255) NOT NULL DEFAULT '',
+        message varchar(255) NOT NULL DEFAULT '',
+        image varchar(255) NOT NULL DEFAULT '',
+        category varchar(255) NOT NULL DEFAULT '',
+        lang varchar(5) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id),
+        KEY send_date (send_date),
+        KEY sended_date (sended,send_date)
+    ) $charset_collate;";
+	dbDelta($sql2);
 
-	// adserver
-	$sql6 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_adserver (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		html varchar(1024) NOT NULL DEFAULT '',
-		format varchar(20) NOT NULL DEFAULT 'top',
-		logo varchar(255) NOT NULL DEFAULT '',
-		title varchar(100) NOT NULL DEFAULT '',
-		text varchar(255) NOT NULL DEFAULT 0,
-		color varchar(7) NOT NULL DEFAULT '#333333',
-		link varchar(255) NOT NULL DEFAULT '',
-		start int(20) NOT NULL DEFAULT 0,
-		stop int(20) NOT NULL DEFAULT 0,
-		click int(20) NOT NULL DEFAULT 0,
-		display int(20) NOT NULL DEFAULT 0,
-		lang varchar(2) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id)
-	) $charset_collate;";
-	dbDelta( $sql6 );
+	// Log of stats
+	$sql3 = "CREATE TABLE ".$wpdb->prefix."wpappninja_stats (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        user_id varchar(32) NOT NULL DEFAULT '',
+        action varchar(32) NOT NULL DEFAULT '',
+        value varchar(32) NOT NULL DEFAULT '',
+        nb bigint(20) NOT NULL DEFAULT 1,
+        date int(32) NOT NULL DEFAULT 0,
+        UNIQUE KEY id (id),
+        KEY user_id (user_id),
+        KEY date (date),
+        KEY action_date (action,date)
+    ) $charset_collate;";
+	dbDelta($sql3);
 
-	// qrcode
-	$sql7 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_qrcode (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		link varchar(255) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id)
-	) $charset_collate;";
-	dbDelta( $sql7 );
+	// Info about users for stats
+	$sql4 = "CREATE TABLE ".$wpdb->prefix."wpappninja_stats_users (
+        id varchar(32) NOT NULL DEFAULT '',
+        continent varchar(2) NOT NULL DEFAULT '',
+        country varchar(32) NOT NULL DEFAULT '',
+        city varchar(32) NOT NULL DEFAULT '',
+        platform varchar(10) NOT NULL DEFAULT '',
+        lang varchar(5) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id),
+        KEY platform (platform),
+        KEY lang (lang)
+    ) $charset_collate;";
+	dbDelta($sql4);
 
-	// push_perso
-	$sql8 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_push_perso (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		user_id varchar(255) NOT NULL DEFAULT '',
-		category varchar(255) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id),
-		UNIQUE KEY user_id (user_id(128))
-	) $charset_collate;";
-	dbDelta( $sql8 );
+	// Installs
+	$sql5 = "CREATE TABLE ".$wpdb->prefix."wpappninja_installs (
+        device_id varchar(255) NOT NULL DEFAULT '',
+        device_type int(1) NOT NULL DEFAULT 0,
+        UNIQUE KEY device_id (device_id(128)),
+        KEY device_type (device_type)
+    ) $charset_collate;";
+	dbDelta($sql5);
 
-	// home_perso
-	$sql9 = "CREATE TABLE IF NOT EXISTS ".$wpdb->prefix."wpappninja_home_perso (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		user_id varchar(255) NOT NULL DEFAULT '',
-		category varchar(255) NOT NULL DEFAULT '',
-		UNIQUE KEY id (id)
-	) $charset_collate;";
-	dbDelta( $sql9 );
+	// Adserver
+	$sql6 = "CREATE TABLE ".$wpdb->prefix."wpappninja_adserver (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        html varchar(1024) NOT NULL DEFAULT '',
+        format varchar(20) NOT NULL DEFAULT 'top',
+        logo varchar(255) NOT NULL DEFAULT '',
+        title varchar(100) NOT NULL DEFAULT '',
+        text varchar(255) NOT NULL DEFAULT 0,
+        color varchar(7) NOT NULL DEFAULT '#333333',
+        link varchar(255) NOT NULL DEFAULT '',
+        start int(20) NOT NULL DEFAULT 0,
+        stop int(20) NOT NULL DEFAULT 0,
+        click int(20) NOT NULL DEFAULT 0,
+        display int(20) NOT NULL DEFAULT 0,
+        lang varchar(2) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id)
+    ) $charset_collate;";
+	dbDelta($sql6);
 
+	// QR code
+	$sql7 = "CREATE TABLE ".$wpdb->prefix."wpappninja_qrcode (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        link varchar(255) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id)
+    ) $charset_collate;";
+	dbDelta($sql7);
+
+	// Push perso
+	$sql8 = "CREATE TABLE ".$wpdb->prefix."wpappninja_push_perso (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        user_id varchar(255) NOT NULL DEFAULT '',
+        category varchar(255) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id),
+        UNIQUE KEY user_id (user_id(128))
+    ) $charset_collate;";
+	dbDelta($sql8);
+
+	// Home perso
+	$sql9 = "CREATE TABLE ".$wpdb->prefix."wpappninja_home_perso (
+        id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        user_id varchar(255) NOT NULL DEFAULT '',
+        category varchar(255) NOT NULL DEFAULT '',
+        UNIQUE KEY id (id)
+    ) $charset_collate;";
+	dbDelta($sql9);
 }

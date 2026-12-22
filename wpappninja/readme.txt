@@ -173,6 +173,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.100 =
+* Fix XSS. Thanks Patchstack and Yukou Tashiro
+
 = 11.99 =
 * Update database schema for performance
 

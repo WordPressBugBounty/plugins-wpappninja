@@ -40,12 +40,12 @@ function wpappninja_theme_body_class($classes) {
 add_filter('wp_head', 'wpappninja_css_colors');
 function wpappninja_css_colors() {
 	$css = "";
-	if (isset($_GET['shortcode_preview'])) {
+	/*if (isset($_GET['shortcode_preview'])) {
 		$css .= '<link href="'.get_template_directory_uri().'/font/BLOKKNeue-Regular/blokkfont.css" rel="stylesheet" type="text/css">';
-	}
+	}*/
 	$css .= '<style type="text/css">';
 
-	if (isset($_GET['shortcode_preview'])) {
+	/*if (isset($_GET['shortcode_preview'])) {
 		$css .= '* {font-family: "BLOKK";}';
 
 		if ($_GET['shortcode_preview'] != "withui") {
@@ -57,7 +57,7 @@ function wpappninja_css_colors() {
     position: relative;
 }.navbar, .toolbar, .ptr-preloader {display: none;}';
 	}
-}
+}*/
 	$classes = wpappninja_get_css_rules();
 	foreach($classes as $class) {
 		$css .= $class['class'] . ' { ' . $class['zone'] . ':' . get_wpappninja_option('css_' . md5($class['class'] . $class['zone']), $class['color']) . '}';

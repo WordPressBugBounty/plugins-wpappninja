@@ -85,11 +85,8 @@ function wpappninja_deeplink_process($buffer) {
 
 		$scheme_http = parse_url( get_bloginfo('url'), PHP_URL_SCHEME );
 
-		if (wpappninja_deeplink_ready()) {
-			$scheme = wpappninja_deeplink_scheme();
-		} else {
-			$scheme = $scheme_http;
-		}
+		$scheme = $scheme_http;
+		
 		$url = $matches[1];
 
 		// correct scheme
@@ -114,11 +111,11 @@ function wpappninja_deeplink_process($buffer) {
 	}, $buffer);
 
 
-	if (isset($_GET['shortcode_preview'])) {
+	/*if (isset($_GET['shortcode_preview'])) {
 		$content = preg_replace('/(\:[ ]?url[ ]?\()([^\)]+)([ ]?\))/', '$1data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==$3', $content);
 
 		$content = preg_replace('/srcset=/', 'srcsetnoset=', $content);
-	}
+	}*/
 
 	return $content;
 }

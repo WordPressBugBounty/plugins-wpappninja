@@ -276,6 +276,10 @@ function wpappninja_cancel_payment() {
  */
 function is_wpappninja() {
 
+	if (is_admin() || is_preview()) {
+		return false;
+	}
+
 	if (@preg_match('#WPMobile#', $_SERVER['HTTP_USER_AGENT']) || isset($_SERVER['HTTP_X_WPAPPNINJA']) || defined( 'WPAPPNINJA_READ_ENHANCED' ) || isset($_GET['wpappninja_simul4']) || isset($_COOKIE['HTTP_X_WPAPPNINJA']) || isset($_GET['wpmobile_homepage']) || isset($_GET['wpappninja_v']) || isset($_GET['is_wppwa'])) {
 
 		return true;

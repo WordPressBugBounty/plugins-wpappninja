@@ -8,6 +8,8 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
  */
 function wpappninja_talkus() {
 
+	return "";
+
 	//$html = '<script src="https://tarteaucitron.io/load.js?domain=wpmobile.app&uuid=d5c983ff271fee8f419e00db23d3d1a47cde2a76"></script>';
     $html = "";
 

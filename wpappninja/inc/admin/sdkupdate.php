@@ -10,6 +10,8 @@ defined( 'ABSPATH' ) or	die( 'Cheatin&#8217; uh?' );
 add_action('init', 'wpmobile_check_new_sdk_form');
 function wpmobile_check_new_sdk_form() {
 
+	if (!current_user_can('manage_options')) {return;}
+
 	if (isset($_POST['wpmobilefixsdk']) && check_admin_referer( 'wpmobilefixsdk' )) {
 
 		wpmobile_fix_sdk();
@@ -29,6 +31,8 @@ function wpmobile_check_new_sdk_form() {
 
 add_action('admin_notices', 'wpmobile_info_sdk');
 function wpmobile_info_sdk() {
+
+	if (!current_user_can('manage_options')) {return;}
 
 	if (get_transient('wpmobile_hide_alerts')) {
 		return;

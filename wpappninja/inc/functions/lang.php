@@ -154,7 +154,7 @@ function wpappninja_available_lang($force_all = false) {
         }
 
 		if (count($all) == 0) {
-			$all['en'] = 'English';
+			$all['English'] = 'en';
 		}
         
         if ($force_all != "all") {

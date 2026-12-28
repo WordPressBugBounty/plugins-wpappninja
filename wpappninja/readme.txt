@@ -173,6 +173,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 11.102 =
+* Security: fix a Reflected XSS. Thanks Patchastack and Santh
+* Security: fix a Stored XSS. Thanks Patchastack and AndrewN
+
 = 11.101 =
 * Security : remove and secure old forms allowing to switch some options. Thanks Restu Zuhur
 

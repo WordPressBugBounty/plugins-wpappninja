@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) or die( 'Cheatin\' uh?' );
  */
 function wpappninja_add_meta_box() {
 
-	if (!wpappninja_is_premium() OR get_option('wpappninja_disable_autopush') OR get_wpappninja_option('nomoreqrcode', '0') == '1') {
-		//return;
+	if (!current_user_can( wpappninja_get_right("push") )) {
+		return;
 	}
 
 	$screens = get_post_types(array('public'=>true));
@@ -212,18 +212,13 @@ function wpappninja_save_meta_box_data( $post_id ) {
 	}
 
 	// Check the user's permissions.
-	/*if ( isset( $_POST['post_type'] ) && 'page' == $_POST['post_type'] ) {
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
 
-		if ( ! current_user_can( 'edit_page', $post_id ) ) {
-			return;
-		}
-
-	} else {
-
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
-			return;
-		}
-	}*/
+	if (!current_user_can( wpappninja_get_right("push") )) {
+		return;
+	}
 
 	/* OK, it's safe for us to save the data now. */
 	
@@ -235,9 +230,17 @@ function wpappninja_save_meta_box_data( $post_id ) {
 	// Sanitize user input.
 	$senddate = isset($_POST['wpappninja_senddate']) ? sanitize_text_field( $_POST['wpappninja_senddate'] ) : "";
 	$set = isset($_POST['wpappninja_set']) ? sanitize_text_field( $_POST['wpappninja_set'] ) : "";
-	$lang = isset($_POST['wpappninja_lang']) ? sanitize_text_field( $_POST['wpappninja_lang'] ) : "";
+	$lang = isset($_POST['wpappninja_lang']) && is_string($_POST['wpappninja_lang']) ? wp_unslash($_POST['wpappninja_lang']) : "";
+
+	if ($lang !== "all" && (!preg_match('/\A[a-zA-Z0-9_-]+\z/', $lang) || !in_array($lang, wpappninja_available_lang(), true))) {
+		return;
+	}
 	$default = isset($_POST['wpappninja_setdefault']) ? sanitize_text_field( $_POST['wpappninja_setdefault'] ) : "";
-	$sendtype = isset($_POST['wpappninja_send_type']) ? sanitize_text_field( $_POST['wpappninja_send_type'] ) : "";
+	$sendtype = isset($_POST['wpappninja_send_type']) && is_string($_POST['wpappninja_send_type']) ? wp_unslash($_POST['wpappninja_send_type']) : "";
+
+	if (!in_array($sendtype, array("publish", "set"), true)) {
+		return;
+	}
 	$category = isset($_POST['wpappninja_category']) ? sanitize_text_field( $_POST['wpappninja_category'] ) : "";
 	
 	if ($sendtype == 'publish') {

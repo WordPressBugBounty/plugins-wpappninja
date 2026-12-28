@@ -3545,8 +3545,8 @@ display:none;
 			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[speed]" value="<?php echo get_wpappninja_option('speed', '0');?>" />
 			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[qrcode]" value="<?php echo get_wpappninja_option('qrcode');?>" />
 			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[alwayspush]" value="<?php echo get_wpappninja_option('alwayspush');?>" />
-			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[defaultpushlang]" value="<?php echo get_wpappninja_option('defaultpushlang');?>" />
-			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[push_send_type]" value="<?php echo get_wpappninja_option('push_send_type');?>" />
+			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[defaultpushlang]" value="<?php echo esc_attr( get_wpappninja_option( 'defaultpushlang' ) );?>" />
+			<input type="hidden" name="<?php echo WPAPPNINJA_SLUG;?>[push_send_type]" value="<?php echo esc_attr( get_wpappninja_option( 'push_send_type' ) );?>" />
 
 
 

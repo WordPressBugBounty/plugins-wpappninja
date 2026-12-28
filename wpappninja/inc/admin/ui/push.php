@@ -590,9 +590,13 @@ if ($menu_current == 'push') {
 						if (1>0){
 							$featPostID = "";
 
-							if (isset($_GET['postID'])) {
-								$featPostID = sanitize_text_field($_GET['postID']);
-							}
+                            if (isset($_GET['postID']) && is_string($_GET['postID'])) {
+                                $postID = wp_unslash($_GET['postID']);
+
+                                if (preg_match('/\A_?[0-9]+\z/', $postID)) {
+                                    $featPostID = (substr($postID, 0, 1) === '_' ? '_' : '') . absint(ltrim($postID, '_'));
+                                }
+                            }
 
 							$currentHour	= date('d-m-Y H:i', current_time('timestamp'));
 
@@ -637,7 +641,7 @@ if ($menu_current == 'push') {
 
 
 							
-							echo '<input type="hidden" name="wpappninjapush_updateid" value="'.$pushID.'" />
+							echo '<input type="hidden" name="wpappninjapush_updateid" value="'.esc_attr( $pushID ).'" />
 							<input type="hidden" name="wpappninjapush_insert_id_post" id="wpappninjapush_insert_id_post" value="'.$featPostID.'" />
 							<div id="pushpreview_started" style="display:block">
 								<div id="pushpreview" style="display:none;float: right;width: 330px;">
@@ -857,7 +861,7 @@ if (get_wpappninja_option('speed') == '1' && get_wpappninja_option('speed_trad')
 			</form>';
 			
 			//if ($pushID != '') {
-				echo '<form id="wpappninja_d_n" style="display:none" action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">'.wp_nonce_field( 'wpappninja-delete-push-' . $pushID, '_wpnonce', true, false ).'<input type="hidden" name="NOTIFICATIONSPUSH" value="1" /><input type="hidden" name="supprimer_notif" value="'.$pushID.'" /><input style="background: none;border: 0;text-decoration: underline;color: red;margin-left: 20px;" type="submit" value="'.__('Delete', 'wpappninja').'" /></form>';
+				echo '<form id="wpappninja_d_n" style="display:none" action="'.admin_url('admin.php?page=' . WPAPPNINJA_PUSH_SLUG . '&postID').'" method="post">'.wp_nonce_field( 'wpappninja-delete-push-' . $pushID, '_wpnonce', true, false ).'<input type="hidden" name="NOTIFICATIONSPUSH" value="1" /><input type="hidden" name="supprimer_notif" value="'.esc_attr( $pushID ).'" /><input style="background: none;border: 0;text-decoration: underline;color: red;margin-left: 20px;" type="submit" value="'.__('Delete', 'wpappninja').'" /></form>';
 			//}
 
 			echo '<div style="clear:both"></div>
